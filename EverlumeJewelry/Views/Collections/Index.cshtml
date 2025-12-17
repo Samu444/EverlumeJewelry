@@ -1,0 +1,147 @@
+﻿@{
+    ViewData["Title"] = "Collections - Everlume";
+}
+
+@section Styles {
+    <style>
+        .collections-page {
+            padding: 3rem 0;
+        }
+
+        .page-header {
+            margin-bottom: 4rem;
+            text-align: center;
+        }
+
+        .collections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .collection-card {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 400px;
+            transition: transform 0.3s ease;
+        }
+
+            .collection-card:hover {
+                transform: translateY(-10px);
+            }
+
+        .collection-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .collection-card:hover .collection-image {
+            transform: scale(1.05);
+        }
+
+        .collection-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 2rem;
+        }
+
+        .collection-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .collection-description {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .collection-count {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-bottom: 1rem;
+        }
+
+        .collection-link {
+            display: inline-block;
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 20px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid var(--gold);
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+            .collection-link:hover {
+                background: var(--gold);
+                color: white;
+            }
+
+        .feature-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            padding: 3rem;
+            margin-top: 4rem;
+        }
+    </style>
+}
+
+<div class="collections-page">
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1 class="display-5 fw-bold mb-3">Our Collections</h1>
+            <p class="lead text-muted">Curated selections of exquisite jewelry for every occasion</p>
+        </div>
+
+        <!-- Collections Grid -->
+        <div class="collections-grid">
+            @foreach (var collection in Model)
+            {
+                <div class="collection-card">
+                    <img src="@collection.ImageUrl" alt="@collection.Name" class="collection-image">
+                    <div class="collection-overlay">
+                        <h3 class="collection-title">@collection.Name</h3>
+                        <p class="collection-description">@collection.Description</p>
+                        <p class="collection-count">@collection.ProductCount pieces</p>
+                        <a href="@collection.Link" class="collection-link">View Collection</a>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- Feature Section -->
+        <div class="feature-section">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h2 class="display-6 fw-bold mb-4">Curated with Purpose</h2>
+                    <p class="lead mb-4">
+                        Each Everlume collection is thoughtfully curated to tell a unique story.
+                        From timeless classics to contemporary designs, discover pieces that
+                        resonate with your personal style and special moments.
+                    </p>
+                    <p>
+                        Our expert jewelers hand-select each piece, ensuring exceptional quality
+                        and craftsmanship that you can see and feel.
+                    </p>
+                </div>
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800&fit=crop"
+                         alt="Jewelry Collection"
+                         class="img-fluid rounded shadow-lg">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

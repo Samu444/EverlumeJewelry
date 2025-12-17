@@ -1,0 +1,457 @@
+﻿@{
+    ViewData["Title"] = "Everlume - Timeless Jewelry";
+}
+
+@section Styles {
+    <style>
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=1600&q=80') center/cover no-repeat;
+        }
+        
+        .featured-image {
+            height: 400px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        
+        .stats-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 1;
+        }
+        
+        .stats-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #666;
+        }
+        
+        .collection-card {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 300px;
+            transition: transform 0.3s ease;
+        }
+        
+        .collection-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .collection-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .collection-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 2rem;
+        }
+        
+        .collection-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .collection-link {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-block;
+            margin-top: 0.5rem;
+        }
+        
+        .collection-link:hover {
+            color: white;
+        }
+    </style>
+}
+
+<!-- Modern Elegant Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="hero-content">
+                    <!-- Premium Badge -->
+                    <div class="hero-badge">
+                        Complimentary Shipping • Orders Over $500
+                    </div>
+
+                    <!-- Subtitle -->
+                    <h3 class="hero-subtitle">THE ART OF TIMELESS ELEGANCE</h3>
+
+                    <!-- Main Title -->
+                    <h1 class="hero-title">
+                        Where Brilliance<br>
+                        Meets Beauty
+                    </h1>
+
+                    <!-- Description -->
+                    <p class="hero-description">
+                        Discover extraordinary jewelry crafted with passion and precision.
+                        Each piece is a testament to our century-long legacy of excellence,
+                        where every diamond tells a story of enduring beauty.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="hero-buttons">
+                        <a asp-controller="Collections" asp-action="Index" class="btn btn-hero-primary">
+                            Explore Collections
+                        </a>
+                        <a asp-controller="Products" asp-action="Index" class="btn btn-hero-secondary">
+                            Shop All Pieces
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Collections -->
+<section class="py-5 my-5">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-12 text-center">
+                <h2 class="display-5 fw-bold mb-3">Featured Collections</h2>
+                <p class="lead text-muted">Discover our curated selections</p>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Collection 1 -->
+            <div class="col-md-6">
+                <div class="collection-card">
+                    <img src="https://images.unsplash.com/photo-1605100940453-0d4d0f19bb5d?w=800"
+                         alt="Bridal Collection"
+                         class="collection-image">
+                    <div class="collection-overlay">
+                        <h3 class="collection-title">Bridal Collection</h3>
+                        <p>Exclusive wedding and engagement jewelry</p>
+                        <a href="/Products?collection=bridal" class="collection-link">
+                            View Collection →
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Collection 2 -->
+            <div class="col-md-6">
+                <div class="collection-card">
+                    <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=800"
+                         alt="Modern Classics"
+                         class="collection-image">
+                    <div class="collection-overlay">
+                        <h3 class="collection-title">Modern Classics</h3>
+                        <p>Contemporary designs with timeless appeal</p>
+                        <a href="/Products?collection=modern-classics" class="collection-link">
+                            View Collection →
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-5">
+            <a asp-controller="Collections" asp-action="Index" class="btn btn-outline-dark px-5">View All Collections</a>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Products -->
+<section class="py-5 bg-light-custom">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-12 text-center">
+                <h2 class="display-6 fw-bold mb-3">Featured Pieces</h2>
+                <p class="text-muted">Discover our most exquisite pieces</p>
+            </div>
+        </div>
+
+        <div class="row homepage-products">
+            <!-- Product 1 -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="product-card h-100 d-flex flex-column">
+                    <div class="product-image-container flex-grow-1">
+                        <a asp-controller="Products" asp-action="Details" asp-route-id="1">
+                            <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=800&h=1000&fit=crop"
+                                 class="product-image w-100 h-100"
+                                 alt="Eternal Diamond Ring">
+                        </a>
+                    </div>
+                    <div class="card-body pt-3">
+                        <h5 class="product-title mb-2">Eternal Diamond Ring</h5>
+                        <p class="text-muted small mb-2">Platinum & Diamond</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <span class="product-price fw-bold">$2,999.99</span>
+                                <span class="original-price text-muted ms-2">$3,499.99</span>
+                            </div>
+                            <button class="add-to-cart-btn btn-sm"
+                                    data-product-id="1"
+                                    data-product-name="Eternal Diamond Ring"
+                                    data-product-price="2999.99">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="product-card h-100 d-flex flex-column">
+                    <div class="product-image-container flex-grow-1">
+                        <a asp-controller="Products" asp-action="Details" asp-route-id="2">
+                            <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=800&h=1000&fit=crop"
+                                 class="product-image w-100 h-100"
+                                 alt="Golden Heritage Necklace">
+                        </a>
+                    </div>
+                    <div class="card-body pt-3">
+                        <h5 class="product-title mb-2">Golden Heritage Necklace</h5>
+                        <p class="text-muted small mb-2">18K Gold</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <span class="product-price fw-bold">$1,599.50</span>
+                            </div>
+                            <button class="add-to-cart-btn btn-sm"
+                                    data-product-id="2"
+                                    data-product-name="Golden Heritage Necklace"
+                                    data-product-price="1599.50">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="product-card h-100 d-flex flex-column">
+                    <div class="product-image-container flex-grow-1">
+                        <a asp-controller="Products" asp-action="Details" asp-route-id="4">
+                            <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=800&h=1000&fit=crop"
+                                 class="product-image w-100 h-100"
+                                 alt="Infinity Bracelet">
+                        </a>
+                    </div>
+                    <div class="card-body pt-3">
+                        <h5 class="product-title mb-2">Infinity Bracelet</h5>
+                        <p class="text-muted small mb-2">Rose Gold</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <span class="product-price fw-bold">$749.99</span>
+                            </div>
+                            <button class="add-to-cart-btn btn-sm"
+                                    data-product-id="4"
+                                    data-product-name="Infinity Bracelet"
+                                    data-product-price="749.99">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="product-card h-100 d-flex flex-column">
+                    <div class="product-image-container flex-grow-1">
+                        <a asp-controller="Products" asp-action="Details" asp-route-id="6">
+                            <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=800&h=1000&fit=crop"
+                                 class="product-image w-100 h-100"
+                                 alt="Diamond Tennis Bracelet">
+                        </a>
+                    </div>
+                    <div class="card-body pt-3">
+                        <h5 class="product-title mb-2">Diamond Tennis Bracelet</h5>
+                        <p class="text-muted small mb-2">White Gold & Diamond</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <span class="product-price fw-bold">$4,499.99</span>
+                                <span class="original-price text-muted ms-2">$4,999.99</span>
+                            </div>
+                            <button class="add-to-cart-btn btn-sm"
+                                    data-product-id="6"
+                                    data-product-name="Diamond Tennis Bracelet"
+                                    data-product-price="4499.99">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-5">
+            <a asp-controller="Products" asp-action="Index" class="btn btn-outline-dark px-5">View All Products</a>
+        </div>
+    </div>
+</section>
+
+<!-- Brand Story -->
+<section class="py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-5 mb-lg-0">
+                <span class="text-uppercase text-muted letter-spacing">OUR LEGACY</span>
+                <h2 class="display-5 fw-bold mb-4">
+                    Crafting Timeless<br>Elegance Since 1920
+                </h2>
+                <p class="lead mb-4">
+                    For over a century, Everlume has been creating jewelry that 
+                    captures moments and becomes family heirlooms.
+                </p>
+                <p class="mb-5">
+                    Every piece is crafted with meticulous attention to detail, 
+                    using only the finest materials and traditional techniques 
+                    perfected over generations.
+                </p>
+                
+                <!-- Stats -->
+                <div class="row mt-4">
+                    <div class="col-4 text-center">
+                        <div class="stats-number">100+</div>
+                        <div class="stats-label">Years</div>
+                    </div>
+                    <div class="col-4 text-center">
+                        <div class="stats-number">10K+</div>
+                        <div class="stats-label">Pieces</div>
+                    </div>
+                    <div class="col-4 text-center">
+                        <div class="stats-number">50+</div>
+                        <div class="stats-label">Artisans</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=800" 
+                     alt="Craftsmanship" 
+                     class="img-fluid featured-image shadow-lg">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5 bg-light-custom">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-md-4 text-center">
+                <div class="feature-icon mb-4">
+                    <i class="bi bi-truck"></i>
+                </div>
+                <h4 class="h5 mb-3">Complimentary Shipping</h4>
+                <p class="text-muted mb-0">
+                    On all orders over $500, delivered in our signature packaging.
+                </p>
+            </div>
+            <div class="col-md-4 text-center">
+                <div class="feature-icon mb-4">
+                    <i class="bi bi-gem"></i>
+                </div>
+                <h4 class="h5 mb-3">Lifetime Care</h4>
+                <p class="text-muted mb-0">
+                    Complimentary cleaning and inspection to keep your pieces radiant.
+                </p>
+            </div>
+            <div class="col-md-4 text-center">
+                <div class="feature-icon mb-4">
+                    <i class="bi bi-person-circle"></i>
+                </div>
+                <h4 class="h5 mb-3">Personal Consultation</h4>
+                <p class="text-muted mb-0">
+                    Our experts are here to guide you to the perfect piece.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter -->
+<section class="py-5" style="background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%); color: white;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center">
+                <h2 class="display-6 fw-bold mb-3">Join the Everlume Circle</h2>
+                <p class="lead mb-4" style="color: #ccc;">
+                    Subscribe for exclusive offers, styling tips, and first access to new collections.
+                </p>
+                
+                <div class="row justify-content-center">
+                    <div class="col-md-8">
+                        <div class="input-group">
+                            <input type="email" 
+                                   class="form-control" 
+                                   placeholder="Your email address"
+                                   style="background: rgba(255,255,255,0.1); 
+                                          border: 1px solid rgba(255,255,255,0.2); 
+                                          color: white;">
+                            <button class="btn btn-primary-custom" type="button">
+                                Subscribe
+                            </button>
+                        </div>
+                        <small class="mt-2 d-block" style="color: #999;">
+                            By subscribing, you agree to our Privacy Policy
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        // Add to cart functionality for home page
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = this.dataset.productId;
+                    const productName = this.dataset.productName;
+                    const productPrice = this.dataset.productPrice;
+                    
+                    addToCart(productId, productName, productPrice);
+                });
+            });
+            
+            // Newsletter subscription
+            document.querySelector('.btn-primary-custom').addEventListener('click', function() {
+                const emailInput = document.querySelector('input[type="email"]');
+                if (emailInput.value && emailInput.value.includes('@@model dynamic')) {
+                    showNotification('Thank you for subscribing to Everlume!', 'success');
+                    emailInput.value = '';
+                } else {
+                    showNotification('Please enter a valid email address', 'warning');
+                }
+            });
+        });
+        
+        function addToCart(productId, productName, productPrice) {
+            if (!window.cart) window.cart = new ShoppingCart();
+            
+            window.cart.addItem(productId, productName, productPrice);
+            
+            showNotification(`${productName} added to cart`, 'success');
+        }
+    </script>
+}

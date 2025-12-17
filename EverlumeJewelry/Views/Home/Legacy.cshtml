@@ -1,0 +1,200 @@
+﻿@{
+    ViewData["Title"] = "Our Story - Everlume";
+}
+
+@section Styles {
+    <style>
+        .story-section {
+            padding: 100px 0;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 50px auto;
+        }
+
+            .timeline::before {
+                content: '';
+                position: absolute;
+                left: 50%;
+                top: 0;
+                bottom: 0;
+                width: 2px;
+                background: var(--gold);
+                transform: translateX(-50%);
+            }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+            width: 50%;
+        }
+
+            .timeline-item:nth-child(odd) {
+                left: 0;
+                padding-right: 60px;
+                text-align: right;
+            }
+
+            .timeline-item:nth-child(even) {
+                left: 50%;
+                padding-left: 60px;
+            }
+
+        .timeline-dot {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--gold);
+            border-radius: 50%;
+            top: 0;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-dot {
+            right: -10px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: -10px;
+        }
+
+        .year-label {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+    </style>
+}
+
+<!-- Hero -->
+<section class="hero-section" style="background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=1600') center/cover;">
+    <div class="container text-center text-white">
+        <h1 class="display-4 fw-bold mb-4">Our Story</h1>
+        <p class="lead">A century of exceptional craftsmanship and timeless elegance</p>
+    </div>
+</section>
+
+<!-- Story Content -->
+<section class="story-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-10 mx-auto">
+                <h2 class="display-5 fw-bold mb-5 text-center">A Century of Exceptional Craft</h2>
+
+                <p class="lead mb-5 text-center">
+                    Since 1920, Lumière has been synonymous with exquisite jewelry that transcends generations.
+                    Our story is one of passion, precision, and enduring beauty.
+                </p>
+
+                <div class="row mb-5">
+                    <div class="col-md-6 mb-4">
+                        <img src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=800" alt="Our Workshop" class="img-fluid rounded shadow">
+                    </div>
+                    <div class="col-md-6">
+                        <h3 class="h4 mb-3">Our Heritage</h3>
+                        <p>
+                            Founded in Paris by master jeweler Jacques Everlume, our house began as a small atelier
+                            dedicated to creating bespoke pieces for discerning clients. Jacques believed that true
+                            beauty lies in the harmony of design and the integrity of materials.
+                        </p>
+                        <p>
+                            Today, his grandchildren carry forward this legacy, combining centuries-old techniques
+                            with contemporary design to create pieces that capture life's most precious moments.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Timeline -->
+                <h3 class="h4 mb-4 text-center">Our Journey</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="year-label">1920</div>
+                        <h4>Founding in Paris</h4>
+                        <p>Jacques Everlume opens his first atelier on Rue de la Paix</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="year-label">1948</div>
+                        <h4>First International Exhibition</h4>
+                        <p>Everlume jewelry debuts at the International Jewelry Exhibition in Geneva</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="year-label">1975</div>
+                        <h4>New York Boutique</h4>
+                        <p>Opening of our first US boutique on Fifth Avenue</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="year-label">2020</div>
+                        <h4>Centenary Celebration</h4>
+                        <p>100 years of exceptional craftsmanship</p>
+                    </div>
+                </div>
+
+                <!-- Craftsmanship -->
+                <div class="row mt-5 pt-5">
+                    <div class="col-md-6 order-md-2 mb-4">
+                        <img src="https://images.unsplash.com/photo-1605100940453-0d4d0f19bb5d?w=800" alt="Craftsmanship" class="img-fluid rounded shadow">
+                    </div>
+                    <div class="col-md-6 order-md-1">
+                        <h3 class="h4 mb-3">The Art of Craftsmanship</h3>
+                        <p>
+                            Every Everlume piece begins with ethically sourced gemstones, hand-selected by our
+                            master gemologists. Our artisans then dedicate countless hours to transforming these
+                            raw materials into wearable art.
+                        </p>
+                        <p>
+                            We employ techniques passed down through generations, from traditional hand-engraving
+                            to precision pavé setting. Each piece undergoes rigorous quality control before
+                            earning the Everlume signature.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Values -->
+<section class="py-5 bg-light-custom">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h2 class="display-6 fw-bold">Our Values</h2>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4 text-center">
+                <div class="feature-icon mb-4">
+                    <i class="bi bi-award"></i>
+                </div>
+                <h4 class="h5 mb-3">Quality First</h4>
+                <p class="text-muted">We never compromise on materials or craftsmanship.</p>
+            </div>
+
+            <div class="col-md-4 text-center">
+                <div class="feature-icon mb-4">
+                    <i class="bi bi-tree"></i>
+                </div>
+                <h4 class="h5 mb-3">Ethical Sourcing</h4>
+                <p class="text-muted">All materials are responsibly and ethically sourced.</p>
+            </div>
+
+            <div class="col-md-4 text-center">
+                <div class="feature-icon mb-4">
+                    <i class="bi bi-people"></i>
+                </div>
+                <h4 class="h5 mb-3">Personal Service</h4>
+                <p class="text-muted">Every client receives personalized attention and care.</p>
+            </div>
+        </div>
+    </div>
+</section>

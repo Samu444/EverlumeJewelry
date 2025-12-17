@@ -1,0 +1,386 @@
+﻿@model EverlumeJewelry.Controllers.ProductsController.Product
+@{
+    ViewData["Title"] = Model.Name + " - Everlume";
+}
+
+@section Styles {
+    <style>
+        .product-details-page {
+            padding: 3rem 0;
+        }
+
+        .product-gallery {
+            margin-bottom: 2rem;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .thumbnail-container {
+            display: flex;
+            gap: 10px;
+        }
+
+        .thumbnail {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 5px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+            .thumbnail:hover,
+            .thumbnail.active {
+                border-color: var(--gold);
+                transform: scale(1.05);
+            }
+
+        .product-info {
+            padding: 0 2rem;
+        }
+
+        .product-category {
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-title {
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 2rem;
+        }
+
+        .current-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #000;
+        }
+
+        .original-price {
+            font-size: 1.5rem;
+            color: #999;
+            text-decoration: line-through;
+        }
+
+        .sale-badge {
+            background: #dc3545;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .product-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .product-meta {
+            margin-bottom: 2rem;
+        }
+
+        .meta-item {
+            display: flex;
+            margin-bottom: 1rem;
+            align-items: center;
+        }
+
+        .meta-label {
+            font-weight: 600;
+            width: 120px;
+            color: #333;
+        }
+
+        .meta-value {
+            color: #666;
+        }
+
+        .add-to-cart-section {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 1.5rem;
+        }
+
+        .quantity-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 5px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+            .quantity-btn:hover {
+                border-color: var(--gold);
+                color: var(--gold);
+            }
+
+        .quantity-input {
+            width: 60px;
+            height: 40px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .add-to-cart-btn {
+            background: linear-gradient(45deg, var(--gold), var(--dark-gold));
+            color: #000;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 5px;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+            .add-to-cart-btn:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+            }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 2rem;
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+            .back-link:hover {
+                text-decoration: underline;
+            }
+
+        (max-width: 768px) {
+            .product-info
+
+        {
+            padding: 0;
+            margin-top: 2rem;
+        }
+
+        .product-title {
+            font-size: 2rem;
+        }
+
+        .main-image {
+            height: 400px;
+        }
+
+        }
+    </style>
+}
+
+<div class="product-details-page">
+    <div class="container">
+        <!-- Breadcrumb -->
+        <nav aria-label="breadcrumb" class="mb-4">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/">Home</a></li>
+                <li class="breadcrumb-item"><a href="/Products">Products</a></li>
+                <li class="breadcrumb-item"><a href="/Products?category=@Model.Category">@Model.Category</a></li>
+                <li class="breadcrumb-item active" aria-current="page">@Model.Name</li>
+            </ol>
+        </nav>
+
+        <div class="row">
+            <!-- Product Images -->
+            <div class="col-lg-6">
+                <div class="product-gallery">
+                    <img id="mainImage" src="@Model.ImageUrl" alt="@Model.Name" class="main-image">
+
+                    <div class="thumbnail-container">
+                        <img src="@Model.ImageUrl" alt="Main view" class="thumbnail active" onclick="changeImage(this.src)">
+                        <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=800&fit=crop" alt="Side view" class="thumbnail" onclick="changeImage(this.src)">
+                        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=800&fit=crop" alt="Detail view" class="thumbnail" onclick="changeImage(this.src)">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Info -->
+            <div class="col-lg-6">
+                <div class="product-info">
+                    <div class="product-category">@Model.Category</div>
+                    <h1 class="product-title">@Model.Name</h1>
+
+                    <div class="product-price">
+                        <span class="current-price">$@Model.Price.ToString("N2")</span>
+                        @if (Model.IsOnSale && Model.OriginalPrice.HasValue)
+                        {
+                            <span class="original-price">$@Model.OriginalPrice.Value.ToString("N2")</span>
+                            <span class="sale-badge">SALE</span>
+                        }
+                    </div>
+
+                    <div class="product-description">
+                        @Model.Description
+                    </div>
+
+                    <div class="product-meta">
+                        <div class="meta-item">
+                            <span class="meta-label">Material:</span>
+                            <span class="meta-value">@Model.Material</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Category:</span>
+                            <span class="meta-value">@Model.Category</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">SKU:</span>
+                            <span class="meta-value">EVER-@Model.Id.ToString("D4")</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">Availability:</span>
+                            <span class="meta-value text-success">In Stock</span>
+                        </div>
+                    </div>
+
+                    <div class="add-to-cart-section">
+                        <div class="quantity-selector">
+                            <button class="quantity-btn" onclick="decreaseQuantity()">-</button>
+                            <input type="number" id="quantity" class="quantity-input" value="1" min="1" max="10">
+                            <button class="quantity-btn" onclick="increaseQuantity()">+</button>
+                        </div>
+
+                        <button class="add-to-cart-btn"
+                                onclick="addToCart(@Model.Id, '@Model.Name.Replace("'", "\\'")', @Model.Price)">
+                            Add to Cart
+                        </button>
+
+                        <p class="text-muted small mt-3">
+                            <i class="bi bi-truck me-1"></i> Free shipping on orders over $500
+                        </p>
+                    </div>
+
+                    <a href="/Products" class="back-link">
+                        <i class="bi bi-arrow-left me-2"></i> Back to Products
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Image gallery
+        function changeImage(src) {
+            document.getElementById('mainImage').src = src;
+
+            // Update active thumbnail
+            document.querySelectorAll('.thumbnail').forEach(thumb => {
+                thumb.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // Quantity controls
+        function decreaseQuantity() {
+            const input = document.getElementById('quantity');
+            if (input.value > 1) {
+                input.value = parseInt(input.value) - 1;
+            }
+        }
+
+        function increaseQuantity() {
+            const input = document.getElementById('quantity');
+            if (input.value < 10) {
+                input.value = parseInt(input.value) + 1;
+            }
+        }
+
+        // Add to cart from detail page
+        function addToCart(productId, productName, price) {
+            const quantity = parseInt(document.getElementById('quantity').value);
+
+            fetch('/Products/AddToCart', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded',
+                },
+                body: `productId=${productId}&quantity=${quantity}`
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Update cart count
+                    const cartCount = document.getElementById('cartCount');
+                    if (cartCount) {
+                        cartCount.textContent = data.cartCount;
+                    }
+
+                    // Show notification
+                    showNotification(`${productName} (x${quantity}) added to cart`, 'success');
+                }
+            })
+            .catch(error => console.error('Error:', error));
+        }
+
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = `alert alert-${type} position-fixed`;
+            notification.style.cssText = `
+                top: 20px;
+                right: 20px;
+                z-index: 9999;
+                min-width: 300px;
+                animation: slideIn 0.3s ease;
+            `;
+            notification.innerHTML = `
+                <div class="d-flex align-items-center">
+                    <i class="bi ${type === 'success' ? 'bi-check-circle' : 'bi-info-circle'} me-2"></i>
+                    <span>${message}</span>
+                    <button type="button" class="btn-close ms-auto" onclick="this.parentElement.parentElement.remove()"></button>
+                </div>
+            `;
+
+            document.body.appendChild(notification);
+
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 3000);
+        }
+    </script>
+}
