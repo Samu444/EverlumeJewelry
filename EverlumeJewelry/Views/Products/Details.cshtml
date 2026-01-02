@@ -243,10 +243,10 @@
                     <h1 class="product-title">@Model.Name</h1>
 
                     <div class="product-price">
-                        <span class="current-price">$@Model.Price.ToString("N2")</span>
+                        <span class="current-price">R@Model.Price.ToString("N2")</span>
                         @if (Model.IsOnSale && Model.OriginalPrice.HasValue)
                         {
-                            <span class="original-price">$@Model.OriginalPrice.Value.ToString("N2")</span>
+                            <span class="original-price">R@Model.OriginalPrice.Value.ToString("N2")</span>
                             <span class="sale-badge">SALE</span>
                         }
                     </div>

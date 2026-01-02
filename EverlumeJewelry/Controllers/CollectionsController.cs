@@ -14,23 +14,23 @@ namespace EverlumeJewelry.Controllers
                 Name = "Signature Collection",
                 Description = "Our most iconic and timeless pieces",
                 ImageUrl = "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=800&fit=crop",
-                ProductCount = 12,
+                ProductCount = 3,
                 Link = "/Products?category=Rings"
             },
             new {
                 Id = 2,
                 Name = "Bridal Collection",
                 Description = "Exquisite engagement and wedding jewelry",
-                ImageUrl = "https://images.unsplash.com/photo-1589674781759-c21c7a334b89?w=800&fit=crop", // FIXED
-                ProductCount = 8,
+                ImageUrl = "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=800", // FIXED
+                ProductCount = 2,
                 Link = "/Products?collection=bridal"
             },
             new {
                 Id = 3,
                 Name = "Modern Classics",
                 Description = "Contemporary designs with timeless appeal",
-                ImageUrl = "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=800&fit=crop",
-                ProductCount = 14,
+                ImageUrl = "https://images.unsplash.com/photo-1599643477877-530eb83abc8e?w=800",
+                ProductCount = 6,
                 Link = "/Products?collection=modern-classics"
             },
             new {

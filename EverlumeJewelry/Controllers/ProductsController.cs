@@ -1,6 +1,7 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
+using Microsoft.AspNetCore.Mvc;
+using static System.Net.WebRequestMethods;
 
 
 namespace EverlumeJewelry.Controllers
@@ -66,30 +67,19 @@ namespace EverlumeJewelry.Controllers
         new Product {
             Id = 1,
             Name = "Eternal Diamond Engagement Ring",
-            Price = 2999.99m,
-            OriginalPrice = 3499.99m,
+            Price = 59999.99m,
+            OriginalPrice = 69999.99m,
             Category = "Rings",
             Material = "Platinum & Diamond",
             Description = "Exquisite engagement ring with 2-carat center diamond, handcrafted by master jewelers",
-            ImageUrl = "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=800&fit=crop",
+            ImageUrl = "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=800",
             IsFeatured = true,
             IsOnSale = true
         },
         new Product {
-            Id = 2,
-            Name = "Bridal Wedding Band Set",
-            Price = 1899.50m,
-            Category = "Rings",
-            Material = "14K White Gold",
-            Description = "Matching wedding band set for bride and groom, featuring delicate milgrain detailing",
-            ImageUrl = "https://images.unsplash.com/photo-1589674781759-c21c7a334b89?w=800&fit=crop",
-            IsFeatured = true,
-            IsOnSale = false
-        },
-        new Product {
             Id = 3,
             Name = "Pearl Bridal Necklace",
-            Price = 899.99m,
+            Price = 17999.99m,
             OriginalPrice = 1199.99m,
             Category = "Necklaces",
             Material = "Pearl & Silver",
@@ -103,33 +93,33 @@ namespace EverlumeJewelry.Controllers
         new Product {
             Id = 4,
             Name = "Classic Gold Hoop Earrings",
-            Price = 299.99m,
+            Price = 5999.99m,
             Category = "Earrings",
             Material = "14K Gold",
             Description = "Timeless gold hoop earrings in three sizes, perfect for everyday wear",
-            ImageUrl = "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=800&fit=crop",
+            ImageUrl = "https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?w=800&fit=crop&crop=faces",
             IsFeatured = true,
             IsOnSale = false
         },
         new Product {
             Id = 5,
             Name = "Modern Silver Bangle",
-            Price = 449.99m,
+            Price = 4999.99m,
             Category = "Bracelets",
             Material = "Sterling Silver",
             Description = "Contemporary silver bangle with geometric cutout design",
-            ImageUrl = "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=800&fit=crop",
+            ImageUrl = "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=600",
             IsFeatured = true,
             IsOnSale = false
         },
         new Product {
             Id = 6,
             Name = "Gold Chain Necklace",
-            Price = 599.99m,
+            Price = 3999.99m,
             Category = "Necklaces",
             Material = "18K Gold",
             Description = "Simple gold chain necklace with adjustable length 16-18 inches",
-            ImageUrl = "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=800&fit=crop",
+            ImageUrl = "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=500&fit=crop",
             IsFeatured = true,
             IsOnSale = false
         },
@@ -138,7 +128,7 @@ namespace EverlumeJewelry.Controllers
         new Product {
             Id = 7,
             Name = "Signature Solitaire Ring",
-            Price = 2299.99m,
+            Price = 2999.99m,
             Category = "Rings",
             Material = "Platinum & Diamond",
             Description = "Iconic solitaire diamond ring with four-prong setting",
@@ -149,12 +139,12 @@ namespace EverlumeJewelry.Controllers
         new Product {
             Id = 8,
             Name = "Art Deco Cocktail Ring",
-            Price = 1799.99m,
+            Price = 1999.99m,
             OriginalPrice = 2099.99m,
             Category = "Rings",
             Material = "Gold & Sapphire",
             Description = "Vintage-inspired art deco ring with geometric sapphire center",
-            ImageUrl = "https://images.unsplash.com/photo-1605100940453-0d4d0f19bb5d?w=800&fit=crop",
+            ImageUrl = "https://images.unsplash.com/photo-1606800052052-a08af7148866?w=800",
             IsFeatured = true,
             IsOnSale = true
         },
@@ -185,25 +175,13 @@ namespace EverlumeJewelry.Controllers
         
         // ===== NEW UNIQUE PRODUCTS =====
         new Product {
-            Id = 11,
-            Name = "Infinity Love Ring",
-            Price = 1599.99m,
-            OriginalPrice = 1899.99m,
-            Category = "Rings",
-            Material = "Rose Gold & Diamond",
-            Description = "Rose gold ring with infinity symbol and pave diamond accents",
-            ImageUrl = "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=800&fit=crop&crop=faces",
-            IsFeatured = true,
-            IsOnSale = true
-        },
-        new Product {
             Id = 12,
             Name = "Celestial Star Necklace",
             Price = 749.99m,
             Category = "Necklaces",
             Material = "Gold & Diamond",
             Description = "Delicate star pendant necklace with single diamond accent",
-            ImageUrl = "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=800&fit=crop&crop=faces",
+            ImageUrl = "https://images.unsplash.com/photo-1599643477877-530eb83abc8e?w=800&fit=crop&crop=faces",
             IsFeatured = false,
             IsOnSale = false
         },
@@ -214,52 +192,7 @@ namespace EverlumeJewelry.Controllers
             Category = "Earrings",
             Material = "Crystal & Silver",
             Description = "Elegant crystal drop earrings with sterling silver findings",
-            ImageUrl = "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800&fit=crop&crop=faces",
-            IsFeatured = true,
-            IsOnSale = false
-        },
-        new Product {
-            Id = 14,
-            Name = "Diamond Bar Bracelet",
-            Price = 1999.99m,
-            Category = "Bracelets",
-            Material = "White Gold & Diamond",
-            Description = "Modern diamond bar bracelet with tension setting",
-            ImageUrl = "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=800&fit=crop&crop=faces",
-            IsFeatured = true,
-            IsOnSale = false
-        },
-        new Product {
-            Id = 15,
-            Name = "Emerald Cut Ring",
-            Price = 3299.99m,
-            OriginalPrice = 3699.99m,
-            Category = "Rings",
-            Material = "Platinum & Emerald",
-            Description = "Emerald cut ring with trillion-cut diamond side stones",
-            ImageUrl = "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=800&fit=crop&crop=center",
-            IsFeatured = true,
-            IsOnSale = true
-        },
-        new Product {
-            Id = 16,
-            Name = "Layered Gold Necklace Set",
-            Price = 899.99m,
-            Category = "Necklaces",
-            Material = "14K Gold",
-            Description = "Set of three layered gold necklaces in varying lengths",
-            ImageUrl = "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=800&fit=crop&crop=center",
-            IsFeatured = false,
-            IsOnSale = false
-        },
-        new Product {
-            Id = 17,
-            Name = "Pearl & Diamond Earrings",
-            Price = 1299.99m,
-            Category = "Earrings",
-            Material = "Pearl & Diamond",
-            Description = "Luxury pearl earrings with diamond halo settings",
-            ImageUrl = "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800&fit=crop&crop=center",
+            ImageUrl = "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=800&fit=crop",
             IsFeatured = true,
             IsOnSale = false
         },
@@ -270,7 +203,7 @@ namespace EverlumeJewelry.Controllers
             Category = "Bracelets",
             Material = "Rose Gold",
             Description = "Delicate rose gold chain bracelet with lobster clasp",
-            ImageUrl = "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=800&fit=crop&crop=center",
+            ImageUrl = "https://images.unsplash.com/photo-1596944924616-7b38e7cfac36?w=800&fit=crop&crop=center",
             IsFeatured = false,
             IsOnSale = false
         }
